@@ -1,120 +1,134 @@
 flowchart LR
 
-    %% =========================================================
-    %% PROBLEMA
-    %% =========================================================
+    %% =====================================================
+    %% PROPÓSITO
+    %% Auditar la trazabilidad entre problema, solución,
+    %% sistema ideal y valor producido.
+    %% ENTRADA
+    %% Resultados validados de 01, 02 y 03.
+    %% RESULTADO
+    %% Relaciones conceptuales justificadas y posibles
+    %% elementos huérfanos identificados.
+    %% =====================================================
 
-    P["Problema identificado"]
+    purpose["PROPÓSITO<br/>Auditar que cada elemento importante del sistema ideal<br/>pueda justificarse desde actores, problemas y necesidades"]
+    sources["INSUMOS VALIDADOS<br/>01 · problema, actores y POV<br/>02 · HMW y solución · 03 · sistema ideal"]
 
-    N["Necesidad real"]
+    %% =====================================================
+    %% ORIGEN DEL PROBLEMA
+    %% =====================================================
 
-    OG["Objetivo general"]
+    subgraph problem_origin["ZONA A · ORIGEN DEL PROBLEMA"]
+        direction TB
 
-    OE1["Objetivo específico 1"]
-    OE2["Objetivo específico 2"]
-    OE3["Objetivo específico N"]
+        actor["ACTOR<br/>Origen de la situación observada"]
+        actor_problem["PROBLEMA<br/>Dificultad experimentada"]
+        actor_need["NECESIDAD<br/>Qué necesita hacer, lograr<br/>o experimentar"]
+        actor_insight["INSIGHT<br/>Por qué enfrenta realmente<br/>esa situación"]
+        actor_pov["POV<br/>Actor + necesidad + insight"]
 
-    P --> N --> OG
+        actor --> actor_problem --> actor_need --> actor_insight --> actor_pov
+    end
 
-    OG --> OE1
-    OG --> OE2
-    OG --> OE3
+    %% =====================================================
+    %% PUENTE HACIA LA SOLUCIÓN
+    %% =====================================================
 
+    subgraph solution_bridge["ZONA B · PUENTE HACIA LA SOLUCIÓN"]
+        direction TB
 
-    %% =========================================================
-    %% MÓDULOS
-    %% =========================================================
+        central_problem["PROBLEMÁTICA CENTRAL<br/>Contexto transversal de los<br/>problemas por actor"]
+        hmw["HMW<br/>Pregunta de enfoque derivada del POV"]
+        selected_solution["SOLUCIÓN CONCEPTUAL<br/>Seleccionada y justificada"]
 
-    M1["Módulo A"]
-    M2["Módulo B"]
-    M3["Módulo N"]
+        hmw --> selected_solution
+        central_problem -.-> selected_solution
+    end
 
-    OE1 --> M1
-    OE2 --> M2
-    OE3 --> M3
+    %% =====================================================
+    %% MATERIALIZACIÓN DEL SISTEMA
+    %% =====================================================
 
+    subgraph system_materialization["ZONA C · MATERIALIZACIÓN DEL SISTEMA"]
+        direction TB
 
-    %% =========================================================
-    %% FUNCIONALIDADES
-    %% =========================================================
+        system_objectives["OBJETIVOS DEL SISTEMA<br/>General y específicos"]
+        system_module["MÓDULO CONCEPTUAL<br/>Responsabilidad que soporta objetivos"]
+        system_capability["FUNCIONALIDAD O CAPACIDAD<br/>Qué permite hacer el módulo"]
+        scope_control["CONTROL TRANSVERSAL<br/>¿Está dentro del alcance?<br/>¿Respeta el límite definido?"]
 
-    F11["Funcionalidad A.1"]
-    F12["Funcionalidad A.2"]
+        system_objectives --> system_module --> system_capability
+        scope_control -.-> system_module
+    end
 
-    F21["Funcionalidad B.1"]
-    F22["Funcionalidad B.2"]
+    %% =====================================================
+    %% VALOR PRODUCIDO
+    %% =====================================================
 
-    F31["Funcionalidad N.1"]
+    subgraph produced_value["ZONA D · VALOR PRODUCIDO"]
+        direction TB
 
-    M1 --> F11
-    M1 --> F12
+        system_output["SALIDA<br/>Resultado o información producida"]
+        recipient["DESTINATARIO<br/>Actor, módulo, sistema externo<br/>o proceso que recibe la salida"]
+        benefit["BENEFICIO O VALOR<br/>Qué cambia o mejora para el actor"]
+        value_rule["FUNCIÓN ≠ SALIDA ≠ BENEFICIO<br/>Lo que hace · lo que produce<br/>· el valor que genera"]
+        actor_role["EL ACTOR PUEDE SER<br/>origen, destinatario o ambos"]
 
-    M2 --> F21
-    M2 --> F22
+        system_output --> recipient --> benefit
+        value_rule -.-> system_output
+        actor_role -.-> recipient
+    end
 
-    M3 --> F31
+    %% =====================================================
+    %% AUDITORÍA TRANSVERSAL
+    %% =====================================================
 
+    subgraph audit_zone["AUDITORÍA TRANSVERSAL"]
+        direction TB
 
-    %% =========================================================
-    %% USUARIO
-    %% =========================================================
+        audit_questions["COMPROBAR COBERTURA Y JUSTIFICACIÓN<br/>Necesidades · objetivos · módulos · capacidades<br/>salidas · destinatarios · solución ↔ POV y HMW"]
+        orphan_detection["DETECTAR ELEMENTOS HUÉRFANOS<br/>Necesidad sin cobertura · objetivo sin soporte<br/>módulo sin justificación · capacidad sin salida<br/>salida sin destinatario · beneficio sin actor"]
+        inconsistency["INCONSISTENCIA DETECTADA"]
+        review_origin["REVISAR EL ELEMENTO AFECTADO<br/>Corregir el artefacto de origen<br/>y volver a comprobar trazabilidad"]
+        coherent(["TRAZABILIDAD COHERENTE"])
+        audit_method["CÓMO LEER Y APLICAR<br/>Hacia adelante: necesidad → valor<br/>Hacia atrás: elemento → origen<br/>Una necesidad → varias capacidades<br/>Un módulo → varias necesidades<br/>Aplicar a cada relación relevante"]
 
-    U1["Acción / beneficio<br/>para Actor 1"]
-    U2["Acción / beneficio<br/>para Actor 2"]
+        audit_questions -.-> orphan_detection
+        audit_questions -->|Sin inconsistencias| coherent
+        orphan_detection -->|Con inconsistencias| inconsistency --> review_origin
+        audit_method -.-> audit_questions
+    end
 
-    F11 --> U1
-    F12 --> U1
+    purpose -.-> sources
+    sources -.-> actor
+    actor_problem -.-> central_problem
+    actor_pov --> hmw
+    selected_solution --> system_objectives
+    system_capability --> system_output
+    benefit -.-> audit_questions
 
-    F21 --> U2
-    F22 --> U2
+    %% =====================================================
+    %% ESTILOS SEMÁNTICOS
+    %% =====================================================
 
+    classDef actor_style fill:#dcfce7,color:#14532d,stroke:#16a34a,stroke-width:2px;
+    classDef definition_style fill:#fef3c7,color:#78350f,stroke:#d97706,stroke-width:2px;
+    classDef ideation_style fill:#ede9fe,color:#4c1d95,stroke:#7c3aed,stroke-width:2px;
+    classDef system_style fill:#cffafe,color:#164e63,stroke:#0891b2,stroke-width:2px;
+    classDef issue_style fill:#fee2e2,color:#7f1d1d,stroke:#dc2626,stroke-width:2px;
+    classDef note_style fill:#e5e7eb,color:#111827,stroke:#6b7280,stroke-width:2px;
+    classDef done_style fill:#d1fae5,color:#064e3b,stroke:#059669,stroke-width:3px;
 
-    %% =========================================================
-    %% SALIDAS
-    %% =========================================================
+    class actor,actor_need,actor_insight,actor_pov,recipient,benefit actor_style;
+    class actor_problem,central_problem,system_objectives,audit_questions definition_style;
+    class hmw,selected_solution ideation_style;
+    class system_module,system_capability,system_output system_style;
+    class orphan_detection,inconsistency,review_origin issue_style;
+    class purpose,sources,scope_control,value_rule,actor_role,audit_method note_style;
+    class coherent done_style;
 
-    S1["Salida / información<br/>producida"]
-    S2["Salida / resultado<br/>producido"]
-
-    U1 --> S1
-    U2 --> S2
-
-
-    %% =========================================================
-    %% ALCANCE
-    %% =========================================================
-
-    SCOPE["ALCANCE DEL SISTEMA"]
-
-    LIMITS["LÍMITES DEL SISTEMA"]
-
-    SCOPE -.->|contiene| M1
-    SCOPE -.->|contiene| M2
-    SCOPE -.->|contiene| M3
-
-    LIMITS -.->|restringen| M1
-    LIMITS -.->|restringen| M2
-    LIMITS -.->|restringen| M3
-
-
-    %% =========================================================
-    %% ESTILOS
-    %% =========================================================
-
-    classDef problem fill:#fee2e2,color:#7f1d1d,stroke:#dc2626,stroke-width:2px;
-    classDef need fill:#ffedd5,color:#7c2d12,stroke:#ea580c,stroke-width:2px;
-    classDef objective fill:#fef3c7,color:#78350f,stroke:#d97706,stroke-width:2px;
-    classDef module fill:#ede9fe,color:#4c1d95,stroke:#7c3aed,stroke-width:2px;
-    classDef functionality fill:#cffafe,color:#164e63,stroke:#0891b2,stroke-width:2px;
-    classDef user fill:#dcfce7,color:#14532d,stroke:#16a34a,stroke-width:2px;
-    classDef output fill:#d1fae5,color:#064e3b,stroke:#059669,stroke-width:2px;
-    classDef scope fill:#e5e7eb,color:#111827,stroke:#4b5563,stroke-width:2px;
-
-    class P problem;
-    class N need;
-    class OG,OE1,OE2,OE3 objective;
-    class M1,M2,M3 module;
-    class F11,F12,F21,F22,F31 functionality;
-    class U1,U2 user;
-    class S1,S2 output;
-    class SCOPE,LIMITS scope;
+    style problem_origin fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style solution_bridge fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style system_materialization fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style produced_value fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style audit_zone fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
