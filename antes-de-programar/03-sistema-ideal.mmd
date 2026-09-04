@@ -44,11 +44,11 @@ flowchart LR
 
         system_actors["ACTORES DEL SISTEMA<br/>Usuarios directos · aportantes de información<br/>destinatarios · afectados indirectos"]
         modules["MÓDULOS CONCEPTUALES<br/>Responsabilidades necesarias derivadas de<br/>objetivos, alcance, actores y solución"]
-        capabilities["FUNCIONALIDADES CONCEPTUALES<br/>Capacidades ofrecidas por cada módulo<br/>sin detalle implementable exhaustivo"]
+        capabilities["CAPACIDADES CONCEPTUALES<br/>Qué debe ser capaz de realizar cada módulo<br/>sin especificaciones técnicas"]
         actor_module["RELACIÓN ACTOR ↔ MÓDULO<br/>Utiliza · aporta · recibe · se beneficia"]
         module_relations["RELACIONES ENTRE MÓDULOS<br/>Flujos de información y responsabilidades<br/>que se complementan"]
         structure_ready["ESTRUCTURA CONCEPTUAL DEFINIDA"]
-        traceability_note["TRAZABILIDAD CONSERVADA<br/>Problema → necesidad → solución → objetivo<br/>→ módulo → función → salida o beneficio"]
+        traceability_note["TRAZABILIDAD CONSERVADA<br/>Problema → necesidad → solución → objetivo<br/>→ módulo → capacidad → salida → beneficio"]
 
         system_actors --> modules --> capabilities --> actor_module --> module_relations --> structure_ready
         traceability_note -.-> capabilities
@@ -62,14 +62,16 @@ flowchart LR
         direction TB
 
         system_flow["FLUJO SISTÉMICO<br/>ENTRADAS → PROCESOS → SALIDAS"]
-        outputs_recipients["SALIDAS Y DESTINATARIOS<br/>Qué produce el sistema y quién recibe<br/>cada resultado, estado o información"]
-        output_reasoning["RAZONAR DESDE LAS SALIDAS<br/>Salida → destinatario → proceso<br/>→ información necesaria → datos"]
+        system_outputs["SALIDAS<br/>Qué resultado, estado o información<br/>produce el sistema"]
+        output_recipients["DESTINATARIOS<br/>Quién recibe cada salida"]
+        output_benefits["BENEFICIO / VALOR<br/>Qué mejora, permite o aporta<br/>la salida a su destinatario"]
+        output_reasoning["RAZONAR DESDE EL VALOR<br/>Salida → destinatario → beneficio → proceso<br/>→ información necesaria → datos"]
         information_needed["INFORMACIÓN NECESARIA<br/>Datos procesados y utilizados<br/>con significado"]
         conceptual_data["DATOS CONCEPTUALES<br/>Hechos que deben conservarse o consultarse<br/>sin diseñar almacenamiento físico"]
         domain_relations["ENTIDADES Y RELACIONES CONCEPTUALES<br/>Solo las necesarias para comprender<br/>qué representa el sistema"]
         information_ready["MODELO CONCEPTUAL DE INFORMACIÓN DEFINIDO"]
 
-        system_flow --> outputs_recipients --> output_reasoning --> information_needed --> conceptual_data --> domain_relations --> information_ready
+        system_flow --> system_outputs --> output_recipients --> output_benefits --> output_reasoning --> information_needed --> conceptual_data --> domain_relations --> information_ready
     end
 
     %% =====================================================
@@ -95,13 +97,13 @@ flowchart LR
     %% SOLUTION GATE
     %% =====================================================
 
-    solution_criteria["Necesidades · objetivo · límite · alcance<br/>actores · módulos · salidas · información · TO-BE · coherencia"]
+    solution_criteria["Necesidades · objetivo · límite · alcance · módulos · capacidades<br/>procesos · salidas · destinatarios · beneficios · información · datos<br/>relaciones · TO-BE · experiencia conceptual · coherencia general"]
     solution_gate{"SOLUTION GATE<br/>¿El sistema ideal es coherente con la<br/>problemática y la solución conceptual?"}
     review_system["REVISAR<br/>SISTEMA IDEAL"]
     ideal_system_validated(["SISTEMA IDEAL VALIDADO"])
     next_steps["Siguiente: 04 · Trazabilidad<br/>Después: 05 · MVP 24h"]
 
-    purpose -.-> selected_solution
+    purpose -.-> inherited_context
     selected_solution --> inherited_context --> general_objective
     definition_ready --> system_actors
     structure_ready --> system_flow
@@ -129,10 +131,11 @@ flowchart LR
     class inherited_context,system_actors actor_style;
     class general_objective,specific_objectives,ideal_limit,ideal_scope,definition_ready definition_style;
     class selected_solution ideation_style;
-    class modules,capabilities,actor_module,module_relations,structure_ready,system_flow,outputs_recipients,output_reasoning,information_needed,conceptual_data,domain_relations,information_ready,integrated_operation,to_be,conceptual_experience,conceptual_layers,external_integrations,experience_ready system_style;
+    class modules,capabilities,actor_module,module_relations,structure_ready,system_flow,system_outputs,output_reasoning,information_needed,conceptual_data,domain_relations,information_ready,integrated_operation,to_be,conceptual_experience,conceptual_layers,external_integrations,experience_ready,ideal_system_defined system_style;
+    class output_recipients,output_benefits actor_style;
     class solution_gate,review_system gate_style;
     class purpose,definition_rule,ideal_rule,traceability_note,solution_criteria,next_steps note_style;
-    class ideal_system_defined,ideal_system_validated done_style;
+    class ideal_system_validated done_style;
 
     style definition fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
     style structure fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;

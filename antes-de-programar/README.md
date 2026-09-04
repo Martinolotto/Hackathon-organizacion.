@@ -17,4 +17,4 @@ El punto de entrada conceptual es [[contexto]].
 
 ## Estado actual
 
-El material está en construcción. Los diagramas actuales están siendo reorganizados progresivamente.
+Los diagramas `00–05` del Paso 0 están construidos y fueron auditados integralmente. Esta etapa cierra su coherencia antes de comenzar la documentación explicativa y la futura separación entre método e instancia de proyecto.

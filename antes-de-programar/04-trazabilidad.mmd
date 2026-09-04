@@ -54,7 +54,7 @@ flowchart LR
 
         system_objectives["OBJETIVOS DEL SISTEMA<br/>General y específicos"]
         system_module["MÓDULO CONCEPTUAL<br/>Responsabilidad que soporta objetivos"]
-        system_capability["FUNCIONALIDAD O CAPACIDAD<br/>Qué permite hacer el módulo"]
+        system_capability["CAPACIDAD CONCEPTUAL<br/>Qué debe ser capaz de realizar el módulo"]
         scope_control["CONTROL TRANSVERSAL<br/>¿Está dentro del alcance?<br/>¿Respeta el límite definido?"]
 
         system_objectives --> system_module --> system_capability
@@ -71,7 +71,7 @@ flowchart LR
         system_output["SALIDA<br/>Resultado o información producida"]
         recipient["DESTINATARIO<br/>Actor, módulo, sistema externo<br/>o proceso que recibe la salida"]
         benefit["BENEFICIO O VALOR<br/>Qué cambia o mejora para el actor"]
-        value_rule["FUNCIÓN ≠ SALIDA ≠ BENEFICIO<br/>Lo que hace · lo que produce<br/>· el valor que genera"]
+        value_rule["CAPACIDAD ≠ SALIDA ≠ BENEFICIO<br/>Lo que hace · lo que produce<br/>· el valor que genera"]
         actor_role["EL ACTOR PUEDE SER<br/>origen, destinatario o ambos"]
 
         system_output --> recipient --> benefit
@@ -86,16 +86,17 @@ flowchart LR
     subgraph audit_zone["AUDITORÍA TRANSVERSAL"]
         direction TB
 
-        audit_questions["COMPROBAR COBERTURA Y JUSTIFICACIÓN<br/>Necesidades · objetivos · módulos · capacidades<br/>salidas · destinatarios · solución ↔ POV y HMW"]
+        audit_questions["AUDITAR COBERTURA Y JUSTIFICACIÓN<br/>Necesidades · objetivos · módulos · capacidades conceptuales<br/>salidas · destinatarios · beneficios · solución ↔ POV y HMW"]
         orphan_detection["DETECTAR ELEMENTOS HUÉRFANOS<br/>Necesidad sin cobertura · objetivo sin soporte<br/>módulo sin justificación · capacidad sin salida<br/>salida sin destinatario · beneficio sin actor"]
         inconsistency["INCONSISTENCIA DETECTADA"]
         review_origin["REVISAR EL ELEMENTO AFECTADO<br/>Corregir el artefacto de origen<br/>y volver a comprobar trazabilidad"]
         coherent(["TRAZABILIDAD COHERENTE"])
-        audit_method["CÓMO LEER Y APLICAR<br/>Hacia adelante: necesidad → valor<br/>Hacia atrás: elemento → origen<br/>Una necesidad → varias capacidades<br/>Un módulo → varias necesidades<br/>Aplicar a cada relación relevante"]
+        audit_method["CÓMO LEER Y APLICAR<br/>Hacia adelante: necesidad → valor<br/>Hacia atrás: elemento → origen<br/>Una necesidad → varias capacidades conceptuales<br/>Un módulo → varias necesidades<br/>Aplicar a cada relación relevante"]
 
         audit_questions -.-> orphan_detection
         audit_questions -->|Sin inconsistencias| coherent
         orphan_detection -->|Con inconsistencias| inconsistency --> review_origin
+        review_origin -.-> audit_questions
         audit_method -.-> audit_questions
     end
 

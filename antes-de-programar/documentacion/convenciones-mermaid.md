@@ -112,11 +112,9 @@ flowchart LR
 
 %% =====================================================
 %% PROPÓSITO
-%% ...
-%%
+%% Explicar...
 %% ENTRADA
 %% ...
-%%
 %% RESULTADO
 %% ...
 %% =====================================================
@@ -127,6 +125,8 @@ flowchart LR
 Cuando el diagrama requiera orientación vertical, se utilizará `flowchart TD` en la misma posición.
 
 Los comentarios técnicos `%%` deben colocarse inmediatamente después de `flowchart LR` o `flowchart TD`; no deben colocarse antes. Mermaid 11.16.0 puede interpretar incorrectamente el inicio del archivo cuando los comentarios preceden a la declaración del flujo.
+
+No deben utilizarse líneas formadas únicamente por `%%`: Mermaid puede renderizarlas como un nodo visible. Para separar secciones se utilizan comentarios con contenido o líneas en blanco normales.
 
 ## Indentación
 

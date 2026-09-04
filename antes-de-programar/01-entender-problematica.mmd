@@ -86,7 +86,7 @@ flowchart LR
     %% PROBLEM GATE
     %% =====================================================
 
-    problem_criteria["Investigación · sistema objeto · contexto · actores<br/>AS-IS · problema · necesidad · insight · POV · problemática central"]
+    problem_criteria["Investigación · sistema objeto · contexto · actores · AS-IS<br/>problema · necesidad · motivaciones · insight · POV por actor<br/>problemática central"]
     problem_gate{"PROBLEM GATE<br/>¿El espacio problema está<br/>suficientemente comprendido?"}
     review_problem["REVISAR<br/>ESPACIO PROBLEMA"]
     problem_closed(["ESPACIO PROBLEMA CERRADO"])
@@ -121,10 +121,10 @@ flowchart LR
 
     class start,research,system_object,context,context_understood context_style;
     class identify_actors,as_is,as_is_understood,actor,actor_problem,actor_need,actor_motivation,actor_insight,actor_pov,actors_analyzed actor_style;
-    class compare,root_problem,synthesize definition_style;
+    class compare,root_problem,synthesize,central_problem definition_style;
     class problem_gate,review_problem gate_style;
     class purpose,object_note,actor_rule,problem_criteria,next_step,constraints note_style;
-    class central_problem,problem_closed done_style;
+    class problem_closed done_style;
 
     style research_context fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
     style current_state fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;

@@ -39,10 +39,10 @@ flowchart LR
     subgraph cut_definition["RECORTE Y DEFINICIÓN DEL MVP"]
         direction TB
 
-        ideal_parts["PARTES DEL SISTEMA IDEAL<br/>Módulos y capacidades disponibles<br/>como base del recorte"]
+        ideal_parts["PARTES DEL SISTEMA IDEAL<br/>Módulos y capacidades conceptuales disponibles<br/>como base del recorte"]
         deliberate_cut["RECORTAR DELIBERADAMENTE<br/>Según valor · trazabilidad<br/>y restricciones reales"]
         essential_modules["MÓDULOS ESENCIALES<br/>Necesarios para habilitar<br/>el flujo mínimo de valor"]
-        essential_functions["FUNCIONES ESENCIALES<br/>Capacidades mínimas que producen valor"]
+        essential_capabilities["CAPACIDADES ESENCIALES<br/>Capacidades conceptuales mínimas que producen valor"]
         exclusions["FUERA DEL MVP<br/>Módulos postergados · capacidades no indispensables<br/>actores no cubiertos · mejoras e integraciones opcionales"]
         mvp_objective["OBJETIVO DEL MVP<br/>Qué debe demostrar o permitir<br/>esta versión en la hackathon"]
         mvp_limit["LÍMITE DEL MVP<br/>Dónde comienza y termina<br/>la responsabilidad de esta versión"]
@@ -51,7 +51,7 @@ flowchart LR
         cut_rule["SISTEMA IDEAL ≠ MVP 24H<br/>El MVP es el menor conjunto coherente<br/>que conserva valor, no todo lo posible"]
         definition_rule["OBJETIVO = para qué existe<br/>LÍMITE = dónde comienza y termina<br/>ALCANCE = qué hace dentro"]
 
-        ideal_parts --> deliberate_cut --> essential_modules --> essential_functions --> exclusions --> mvp_objective --> mvp_limit --> mvp_scope --> mvp_definition
+        ideal_parts --> deliberate_cut --> essential_modules --> essential_capabilities --> exclusions --> mvp_objective --> mvp_limit --> mvp_scope --> mvp_definition
         cut_rule -.-> deliberate_cut
         definition_rule -.-> mvp_limit
     end
@@ -64,15 +64,15 @@ flowchart LR
         direction TB
 
         mvp_modules["MÓDULOS DEL MVP<br/>Subconjunto justificado<br/>de los módulos del sistema ideal"]
-        mvp_functions["FUNCIONES DEL MVP<br/>Subconjunto coherente<br/>de las capacidades del sistema ideal"]
+        mvp_capabilities["CAPACIDADES DEL MVP<br/>Subconjunto coherente de las<br/>capacidades conceptuales del sistema ideal"]
         value_flow["FLUJO MÍNIMO<br/>Actor → acción esencial → proceso esencial<br/>→ salida esencial → beneficio"]
         mvp_output["SALIDA DEL MVP<br/>Resultado que demuestra valor"]
         output_recipient["DESTINATARIO<br/>Quién recibe la salida"]
         output_benefit["BENEFICIO<br/>Qué mejora para el actor prioritario"]
         minimum_information["INFORMACIÓN Y DATOS MÍNIMOS<br/>Salida necesaria → proceso necesario<br/>→ información necesaria → datos mínimos"]
-        mvp_traceability["TRAZABILIDAD DEL RECORTE<br/>Necesidad → objetivo MVP → módulo<br/>→ función → salida → beneficio"]
+        mvp_traceability["TRAZABILIDAD DEL RECORTE<br/>Necesidad → objetivo MVP → módulo<br/>→ capacidad conceptual → salida → beneficio"]
 
-        mvp_modules --> mvp_functions --> value_flow --> mvp_output --> output_recipient --> output_benefit --> minimum_information
+        mvp_modules --> mvp_capabilities --> value_flow --> mvp_output --> output_recipient --> output_benefit --> minimum_information
         mvp_traceability -.-> value_flow
     end
 
@@ -86,7 +86,7 @@ flowchart LR
         critical_dependencies["DEPENDENCIAS CRÍTICAS<br/>Servicios externos · acceso a datos · recursos<br/>dependencias entre módulos · bloqueos de la demo"]
         critical_risks["RIESGOS CRÍTICOS 24H<br/>Dependencia incierta · integración no probada<br/>dato no disponible · flujo demasiado complejo"]
         risk_response["PROTEGER EL FLUJO MÍNIMO<br/>Simplificar · reemplazar · excluir<br/>y revalidar el recorte"]
-        final_check["COMPROBACIÓN FINAL MVP<br/>Valor · actor y necesidad · flujo completo<br/>módulos suficientes · exclusiones claras<br/>viabilidad 24h · dependencias · riesgos"]
+        final_check["COMPROBACIÓN FINAL MVP<br/>Valor · actor y necesidad · flujo completo<br/>módulos y capacidades suficientes · exclusiones claras<br/>viabilidad 24h · dependencias · riesgos"]
         review_cut["REVISAR RECORTE<br/>Ajustar el MVP y comprobar de nuevo"]
         mvp_defined(["MVP 24H DEFINIDO"])
         expansion_rule["SI QUEDA TIEMPO<br/>Primero completar el MVP definido;<br/>cualquier ampliación ocurre después"]
@@ -120,7 +120,7 @@ flowchart LR
 
     class priority_actors,priority_needs,minimum_benefit,output_recipient,output_benefit actor_style;
     class mvp_objective,mvp_limit,mvp_scope,mvp_definition,final_check definition_style;
-    class ideal_parts,essential_modules,essential_functions,mvp_modules,mvp_functions,value_flow,mvp_output,minimum_information system_style;
+    class ideal_parts,essential_modules,essential_capabilities,mvp_modules,mvp_capabilities,value_flow,mvp_output,minimum_information system_style;
     class mvp_value,mvp_core,deliberate_cut,exclusions mvp_style;
     class critical_risks,risk_response,review_cut issue_style;
     class purpose,actor_rule,cut_rule,definition_rule,mvp_traceability,critical_dependencies,expansion_rule note_style;

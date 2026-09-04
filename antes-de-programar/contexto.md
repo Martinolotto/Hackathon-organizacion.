@@ -115,6 +115,10 @@ Definir sistema ideal
 ↓
 SOLUTION GATE
 ↓
+Sistema ideal validado
+↓
+Auditar trazabilidad
+↓
 Definir MVP 24h
 ↓
 Paso 0 completado
@@ -157,17 +161,20 @@ Comienza después del Problem Gate e incluye:
 | Sistema ideal | Qué debería existir para resolver correctamente la problemática. |
 | MVP 24h | Qué parte indispensable del sistema ideal se intentará construir dentro de las 24 horas. |
 
-Ambos tendrán posteriormente sus propios:
+Ambos tienen sus propios:
 
 - objetivo;
 - límites;
 - alcance;
-- módulos.
+- módulos;
+- capacidades conceptuales.
+
+Dentro del Paso 0, **capacidad conceptual** describe aquello que un módulo debe ser capaz de realizar sin entrar en especificaciones técnicas.
 
 ## Qué queda fuera del Paso 0
 
 - historias de usuario;
-- criterios de aceptación por historia o funcionalidad;
+- criterios de aceptación de software;
 - endpoints;
 - contratos API;
 - tablas definitivas;
@@ -182,12 +189,14 @@ Ambos tendrán posteriormente sus propios:
 
 ## Diagramas actuales
 
-- [[00-flujo-maestro]]: representa actualmente el recorrido general desde la problemática recibida hasta un sistema listo para desarrollar.
-- [[01-entender-problematica]]: representa actualmente el análisis del contexto, los actores, la situación, las necesidades y el problema raíz.
-- [[03-diseño-sistema]]: representa actualmente el modelado conceptual del sistema, su arquitectura, frontend, backend y datos.
-- [[04-diagrama-trazabilidad]]: representa actualmente las relaciones entre problema, necesidad, objetivos, módulos, funcionalidades, actores y salidas.
+- [[00-flujo-maestro]]: mapa general del Paso 0.
+- [[01-entender-problematica]]: investiga el contexto, comprende actores y AS-IS, formula problema, necesidad, motivaciones, insight y POV, y cierra el espacio problema mediante Problem Gate.
+- [[02-ideacion-solucion]]: transforma POV en HMW, diverge, converge y selecciona una solución conceptual.
+- [[03-sistema-ideal]]: transforma la solución conceptual en un sistema ideal con objetivo, límite, alcance, módulos, capacidades conceptuales, información, TO-BE, experiencia y Solution Gate.
+- [[04-trazabilidad]]: audita la trazabilidad entre problema, solución, sistema y valor.
+- [[05-mvp-24h]]: recorta el sistema ideal a un MVP 24h que preserve el valor esencial.
 
-Los nombres y las responsabilidades de estos diagramas serán reorganizados en bloques posteriores.
+La trazabilidad es una auditoría transversal requerida antes del recorte del MVP, no un tercer gate metodológico. El Solution Gate valida el sistema ideal; `04` comprueba que sus elementos puedan justificarse, y `05` utiliza esa trazabilidad para realizar un recorte coherente.
 
 Los prefijos numéricos indican únicamente el orden conceptual recomendado de lectura y utilización de los diagramas. No representan prioridad, importancia, tiempo ni cantidad de horas: representan orden metodológico.
 
@@ -196,16 +205,14 @@ Los prefijos numéricos indican únicamente el orden conceptual recomendado de l
 ↓
 01-entender-problematica
 ↓
-02-ideacion-solucion [futuro]
+02-ideacion-solucion
 ↓
-03-diseño-sistema
+03-sistema-ideal
 ↓
-04-diagrama-trazabilidad
+04-trazabilidad
 ↓
-05-mvp-24h [futuro]
+05-mvp-24h
 ```
-
-Los diagramas 02 y 05 serán creados en bloques posteriores.
 
 ## Navegación documental
 

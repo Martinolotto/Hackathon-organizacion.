@@ -4,10 +4,8 @@ flowchart LR
     %% PROPÓSITO
     %% Guiar el Paso 0 desde una problemática recibida hasta
     %% un MVP 24h definido, antes de comenzar el desarrollo.
-    %%
     %% ENTRADA
     %% Problemática general recibida.
-    %%
     %% RESULTADO
     %% Problema comprendido + solución conceptual +
     %% sistema ideal + MVP 24h delimitado.
@@ -21,7 +19,7 @@ flowchart LR
     %% =====================================================
 
     subgraph problem_space["ESPACIO PROBLEMA · NO SE DISEÑAN SOLUCIONES"]
-        direction LR
+        direction TB
 
         phase_1["1 · INVESTIGAR Y CONTEXTUALIZAR<br/>Investigación del dominio y conceptos<br/>Contexto + sistema objeto<br/>Restricciones relevantes<br/>Resultado: contexto comprendido"]
 
@@ -30,7 +28,7 @@ flowchart LR
         phase_3["3 · CONSOLIDAR PROBLEMÁTICA<br/>Relacionar problemas y necesidades<br/>Identificar causas y relaciones<br/>Sintetizar problemática central<br/>Resultado: problemática definida"]
 
         problem_gate{"PROBLEM GATE<br/>¿El espacio problema está comprendido?"}
-        problem_criteria["Dominio · actores · AS-IS<br/>POV · problemática central"]
+        problem_criteria["Investigación · sistema objeto · contexto · actores · AS-IS<br/>problema · necesidad · motivaciones · insight · POV<br/>problemática central"]
         review_problem["REVISAR<br/>ESPACIO PROBLEMA"]
 
         phase_1 --> phase_2 --> phase_3 --> problem_gate
@@ -44,23 +42,28 @@ flowchart LR
     %% =====================================================
 
     subgraph solution_space["ESPACIO SOLUCIÓN"]
-        direction LR
+        direction TB
 
         phase_4["4 · IDEAR SOLUCIÓN<br/>¿Cómo podríamos...? por actor<br/>DIVERGIR: generar · expandir · combinar<br/>CONVERGER: agrupar · filtrar · priorizar<br/>Prototipo / representación conceptual → solución seleccionada"]
 
-        phase_5["5 · DEFINIR SISTEMA IDEAL<br/>DEFINIR: objetivo general y específicos · límite · alcance<br/>MODELAR: módulos · funcionalidades · actores ↔ módulos · relaciones<br/>INFORMACIÓN: entradas · procesos · salidas · destinatarios · datos<br/>EXPERIENCIA: TO-BE · maquetado<br/>Resultado: sistema ideal definido"]
+        phase_5["5 · DEFINIR SISTEMA IDEAL<br/>Objetivos · límite · alcance<br/>Módulos · capacidades · actores · relaciones<br/>Entradas · procesos · salidas · destinatarios · datos<br/>TO-BE · experiencia conceptual<br/>Resultado: sistema ideal definido"]
 
         solution_gate{"SOLUTION GATE<br/>¿El sistema ideal es coherente?"}
-        solution_criteria["Objetivo · alcance · módulos<br/>TO-BE · coherencia"]
+        solution_criteria["Objetivo · límite · alcance · módulos · capacidades<br/>procesos · salidas · destinatarios · beneficios<br/>información · datos · relaciones · TO-BE · experiencia · coherencia"]
         review_solution["REVISAR<br/>SISTEMA IDEAL"]
 
-        phase_6["6 · DEFINIR MVP 24H<br/>Valor indispensable · módulos y funciones esenciales<br/>Recorte del sistema ideal<br/>MVP: objetivo · límite · alcance · módulos<br/>Exclusiones · dependencias · riesgos<br/>Resultado: MVP 24H definido"]
+        ideal_system_validated(["SISTEMA IDEAL VALIDADO"])
+        traceability_audit["AUDITAR TRAZABILIDAD<br/>Control transversal de justificación<br/>No es un tercer gate"]
+        traceability_coherent(["TRAZABILIDAD COHERENTE"])
+
+        phase_6["6 · DEFINIR MVP 24H<br/>Valor indispensable · módulos y capacidades esenciales<br/>Recorte del sistema ideal<br/>Objetivo · límite · alcance · exclusiones<br/>Dependencias · riesgos<br/>Resultado: MVP 24H definido"]
 
         phase_4 --> phase_5 --> solution_gate
         solution_criteria -.-> solution_gate
         solution_gate -->|No| review_solution
         review_solution -.-> solution_gate
-        solution_gate -->|Sí| phase_6
+        solution_gate -->|Sí| ideal_system_validated
+        ideal_system_validated --> traceability_audit --> traceability_coherent --> phase_6
     end
 
     final(["PASO 0 COMPLETADO"])
@@ -69,6 +72,7 @@ flowchart LR
     start --> phase_1
     problem_gate -->|Sí| phase_4
     phase_6 --> final
+    final -.-> next_process
 
     %% =====================================================
     %% ESTILOS SEMÁNTICOS
@@ -91,5 +95,5 @@ flowchart LR
     class phase_5 system;
     class phase_6 mvp;
     class problem_gate,solution_gate,review_problem,review_solution gate;
-    class purpose,problem_criteria,solution_criteria,next_process note;
-    class final done;
+    class purpose,problem_criteria,solution_criteria,traceability_audit,next_process note;
+    class ideal_system_validated,traceability_coherent,final done;

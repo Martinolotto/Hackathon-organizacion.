@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "antes-de-programar/problema.md",
+                "file": "antes-de-programar/README.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "problema"
+              "title": "README"
             }
           }
         ]
@@ -63,8 +63,24 @@
               "icon": "lucide-bookmark",
               "title": "Marcadores"
             }
+          },
+          {
+            "id": "6e3034fcd4faaf1b",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "horizontal",
@@ -174,5 +190,13 @@
     }
   },
   "active": "f2f43dd1f816096b",
-  "lastOpenFiles": []
+  "lastOpenFiles": [
+    "antes-de-programar/04-trazabilidad.mmd",
+    "antes-de-programar/03-sistema-ideal.mmd",
+    "antes-de-programar/problema.md",
+    "antes-de-programar/contexto.md",
+    "antes-de-programar/plan-gpt.md",
+    "antes-de-programar/documentacion/guia-documentacion-tecnica.md",
+    "antes-de-programar/documentacion/convenciones-mermaid.md"
+  ]
 }
