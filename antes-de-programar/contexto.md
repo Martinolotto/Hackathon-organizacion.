@@ -157,7 +157,7 @@ Comienza después del Problem Gate e incluye:
 ## Sistema ideal vs MVP
 
 | Concepto | Definición |
-|---|---|
+| --- | --- |
 | Sistema ideal | Qué debería existir para resolver correctamente la problemática. |
 | MVP 24h | Qué parte indispensable del sistema ideal se intentará construir dentro de las 24 horas. |
 

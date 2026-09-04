@@ -1,4 +1,4 @@
-# Estamos modelando cómo un equipo recibe una problemática, la entiende, la transforma en una solución de software y deja todo definido antes de empezar a construir.
+# Estamos modelando cómo un equipo recibe una problemática, la entiende, la transforma en una solución de software y deja todo definido antes de empezar a construir
 
 Arquitectura de **4 diagramas conectados**:
 
@@ -10,7 +10,6 @@ Arquitectura de **4 diagramas conectados**:
 Podemos convertir cada sección en **skill o agente especializado** de la futura Software Factory con IA.
 
 Con nuestras Reglas y Contexto de Desarrollo.
-
 
 ```text
 Contexto → Actores → AS-IS → Problemas → Necesidades → Problema raíz → Objetivo general → Objetivos específicos → Alcance/Límites → Solución → Módulos → Funcionalidades → TO-BE → Datos → Arquitectura → UI → Plan de construcción.

@@ -110,14 +110,14 @@ La declaración Mermaid debe ser la primera declaración significativa del archi
 ```mermaid
 flowchart LR
 
-%% =====================================================
-%% PROPÓSITO
-%% Explicar...
-%% ENTRADA
-%% ...
-%% RESULTADO
-%% ...
-%% =====================================================
+    %% =====================================================
+    %% PROPÓSITO
+    %% Explicar...
+    %% ENTRADA
+    %% ...
+    %% RESULTADO
+    %% ...
+    %% =====================================================
 
     start["Inicio"]
 ```
