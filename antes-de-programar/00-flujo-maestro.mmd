@@ -1,0 +1,95 @@
+flowchart LR
+
+    %% =====================================================
+    %% PROPÓSITO
+    %% Guiar el Paso 0 desde una problemática recibida hasta
+    %% un MVP 24h definido, antes de comenzar el desarrollo.
+    %%
+    %% ENTRADA
+    %% Problemática general recibida.
+    %%
+    %% RESULTADO
+    %% Problema comprendido + solución conceptual +
+    %% sistema ideal + MVP 24h delimitado.
+    %% =====================================================
+
+    purpose["PROPÓSITO<br/>Guiar desde la problemática recibida hasta<br/>un MVP viable para 24 horas"]
+    start(["PROBLEMÁTICA RECIBIDA"])
+
+    %% =====================================================
+    %% ESPACIO PROBLEMA
+    %% =====================================================
+
+    subgraph problem_space["ESPACIO PROBLEMA · NO SE DISEÑAN SOLUCIONES"]
+        direction LR
+
+        phase_1["1 · INVESTIGAR Y CONTEXTUALIZAR<br/>Investigación del dominio y conceptos<br/>Contexto + sistema objeto<br/>Restricciones relevantes<br/>Resultado: contexto comprendido"]
+
+        phase_2["2 · ENTENDER ACTORES Y SITUACIÓN ACTUAL<br/>Actores relevantes + AS-IS<br/>Aplicar a cada actor contemplado:<br/>problema · necesidad · motivaciones · insight · POV<br/>Resultado: actores analizados"]
+
+        phase_3["3 · CONSOLIDAR PROBLEMÁTICA<br/>Relacionar problemas y necesidades<br/>Identificar causas y relaciones<br/>Sintetizar problemática central<br/>Resultado: problemática definida"]
+
+        problem_gate{"PROBLEM GATE<br/>¿El espacio problema está comprendido?"}
+        problem_criteria["Dominio · actores · AS-IS<br/>POV · problemática central"]
+        review_problem["REVISAR<br/>ESPACIO PROBLEMA"]
+
+        phase_1 --> phase_2 --> phase_3 --> problem_gate
+        problem_criteria -.-> problem_gate
+        problem_gate -->|No| review_problem
+        review_problem -.-> problem_gate
+    end
+
+    %% =====================================================
+    %% ESPACIO SOLUCIÓN
+    %% =====================================================
+
+    subgraph solution_space["ESPACIO SOLUCIÓN"]
+        direction LR
+
+        phase_4["4 · IDEAR SOLUCIÓN<br/>¿Cómo podríamos...? por actor<br/>DIVERGIR: generar · expandir · combinar<br/>CONVERGER: agrupar · filtrar · priorizar<br/>Prototipo / representación conceptual → solución seleccionada"]
+
+        phase_5["5 · DEFINIR SISTEMA IDEAL<br/>DEFINIR: objetivo general y específicos · límite · alcance<br/>MODELAR: módulos · funcionalidades · actores ↔ módulos · relaciones<br/>INFORMACIÓN: entradas · procesos · salidas · destinatarios · datos<br/>EXPERIENCIA: TO-BE · maquetado<br/>Resultado: sistema ideal definido"]
+
+        solution_gate{"SOLUTION GATE<br/>¿El sistema ideal es coherente?"}
+        solution_criteria["Objetivo · alcance · módulos<br/>TO-BE · coherencia"]
+        review_solution["REVISAR<br/>SISTEMA IDEAL"]
+
+        phase_6["6 · DEFINIR MVP 24H<br/>Valor indispensable · módulos y funciones esenciales<br/>Recorte del sistema ideal<br/>MVP: objetivo · límite · alcance · módulos<br/>Exclusiones · dependencias · riesgos<br/>Resultado: MVP 24H definido"]
+
+        phase_4 --> phase_5 --> solution_gate
+        solution_criteria -.-> solution_gate
+        solution_gate -->|No| review_solution
+        review_solution -.-> solution_gate
+        solution_gate -->|Sí| phase_6
+    end
+
+    final(["PASO 0 COMPLETADO"])
+    next_process["Siguiente proceso:<br/>historias de usuario y preparación del desarrollo"]
+
+    start --> phase_1
+    problem_gate -->|Sí| phase_4
+    phase_6 --> final
+
+    %% =====================================================
+    %% ESTILOS SEMÁNTICOS
+    %% =====================================================
+
+    classDef context fill:#dbeafe,color:#172554,stroke:#2563eb,stroke-width:2px;
+    classDef actor fill:#dcfce7,color:#14532d,stroke:#16a34a,stroke-width:2px;
+    classDef definition fill:#fef3c7,color:#78350f,stroke:#d97706,stroke-width:2px;
+    classDef ideation fill:#ede9fe,color:#4c1d95,stroke:#7c3aed,stroke-width:2px;
+    classDef system fill:#cffafe,color:#164e63,stroke:#0891b2,stroke-width:2px;
+    classDef mvp fill:#fce7f3,color:#831843,stroke:#db2777,stroke-width:2px;
+    classDef gate fill:#fee2e2,color:#7f1d1d,stroke:#dc2626,stroke-width:3px;
+    classDef note fill:#e5e7eb,color:#111827,stroke:#6b7280,stroke-width:2px;
+    classDef done fill:#d1fae5,color:#064e3b,stroke:#059669,stroke-width:3px;
+
+    class start,phase_1 context;
+    class phase_2 actor;
+    class phase_3 definition;
+    class phase_4 ideation;
+    class phase_5 system;
+    class phase_6 mvp;
+    class problem_gate,solution_gate,review_problem,review_solution gate;
+    class purpose,problem_criteria,solution_criteria,next_process note;
+    class final done;

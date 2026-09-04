@@ -35,21 +35,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "5f4e234e834f3e53",
-            "type": "leaf",
-            "state": {
-              "type": "file-explorer",
-              "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-folder-closed",
-              "title": "Explorador de archivos"
-            }
-          },
-          {
             "id": "90b452f0be9eba48",
             "type": "leaf",
             "state": {

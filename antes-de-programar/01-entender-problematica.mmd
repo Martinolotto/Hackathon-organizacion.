@@ -1,0 +1,132 @@
+flowchart LR
+
+    %% =====================================================
+    %% PROPÓSITO
+    %% Comprender la problemática, el sistema objeto y
+    %% todos los actores antes de comenzar la ideación.
+    %% ENTRADA
+    %% Problemática general recibida.
+    %% RESULTADO
+    %% Problemática central definida y espacio problema
+    %% suficientemente comprendido.
+    %% =====================================================
+
+    purpose["PROPÓSITO<br/>Comprender completamente la problemática, el sistema<br/>y todos los actores antes de comenzar a idear"]
+    start(["PROBLEMÁTICA RECIBIDA"])
+
+    %% =====================================================
+    %% INVESTIGACIÓN Y CONTEXTO
+    %% =====================================================
+
+    subgraph research_context["INVESTIGACIÓN Y CONTEXTO"]
+        direction TB
+
+        research["INVESTIGAR LA PROBLEMÁTICA<br/>Dominio · conceptos · dimensiones<br/>Información conocida y faltante"]
+        system_object["IDENTIFICAR EL SISTEMA OBJETO<br/>Realidad o situación que se estudia<br/>Límites · actores · relaciones"]
+        context["COMPRENDER EL CONTEXTO<br/>Dónde · cuándo · reglas<br/>Información · recursos · limitaciones"]
+        constraints["REGISTRAR CONDICIONES Y RESTRICCIONES<br/>Factores que condicionan la situación"]
+        context_understood["CONTEXTO COMPRENDIDO"]
+
+        research --> system_object --> context --> constraints --> context_understood
+    end
+
+    object_note["SISTEMA OBJETO = realidad estudiada<br/>No es el sistema de software futuro"]
+
+    %% =====================================================
+    %% ACTORES Y SITUACIÓN ACTUAL
+    %% =====================================================
+
+    subgraph current_state["ACTORES Y SITUACIÓN ACTUAL"]
+        direction TB
+
+        identify_actors["IDENTIFICAR ACTORES RELEVANTES<br/>Personas · grupos · roles<br/>Instituciones · áreas · organizaciones"]
+        as_is["COMPRENDER EL AS-IS<br/>Qué ocurre · quién interviene · qué hace<br/>Orden · relaciones · información · dificultades"]
+        as_is_understood["AS-IS COMPRENDIDO"]
+
+        identify_actors --> as_is --> as_is_understood
+    end
+
+    actor_rule["REGLA<br/>Todo actor contemplado debe completar el análisis"]
+
+    %% =====================================================
+    %% ANÁLISIS REPETIBLE POR ACTOR
+    %% =====================================================
+
+    subgraph actor_analysis["APLICAR A CADA ACTOR CONTEMPLADO"]
+        direction TB
+
+        actor["ACTOR<br/>Situación actual y participación"]
+        actor_problem["PROBLEMAS Y DIFICULTADES<br/>Obstáculos · fricciones · síntomas<br/>Causas posibles · consecuencias"]
+        actor_need["NECESIDADES<br/>Qué necesita hacer, lograr o experimentar<br/>Expresado como acción, no como solución"]
+        actor_motivation["MOTIVACIONES Y CONDICIONES<br/>Objetivos · temores · recursos<br/>Limitaciones · experiencia buscada"]
+        actor_insight["INSIGHTS<br/>Relacionar comportamiento, necesidad,<br/>contexto, contradicciones y motivaciones"]
+        actor_pov["POV DEL ACTOR<br/>Actor necesita [acción o necesidad]<br/>porque [insight significativo]"]
+
+        actor --> actor_problem --> actor_need --> actor_motivation --> actor_insight --> actor_pov
+    end
+
+    actors_analyzed["TODOS LOS ACTORES CONTEMPLADOS ANALIZADOS<br/>Problema · necesidad · insight · POV por actor"]
+
+    %% =====================================================
+    %% SÍNTESIS DEL PROBLEMA
+    %% =====================================================
+
+    subgraph problem_synthesis["SÍNTESIS DEL PROBLEMA"]
+        direction TB
+
+        compare["COMPARAR PERSPECTIVAS<br/>Problemas · necesidades · consecuencias<br/>Relaciones · dependencias · conflictos"]
+        root_problem["IDENTIFICAR PATRONES Y CAUSAS<br/>Distinguir síntomas de problema raíz"]
+        synthesize["SINTETIZAR<br/>Integrar los POV en una problemática general coherente"]
+        central_problem["PROBLEMÁTICA CENTRAL DEFINIDA"]
+
+        compare --> root_problem --> synthesize --> central_problem
+    end
+
+    %% =====================================================
+    %% PROBLEM GATE
+    %% =====================================================
+
+    problem_criteria["Investigación · sistema objeto · contexto · actores<br/>AS-IS · problema · necesidad · insight · POV · problemática central"]
+    problem_gate{"PROBLEM GATE<br/>¿El espacio problema está<br/>suficientemente comprendido?"}
+    review_problem["REVISAR<br/>ESPACIO PROBLEMA"]
+    problem_closed(["ESPACIO PROBLEMA CERRADO"])
+    next_step["Siguiente: 02 · Ideación y solución"]
+
+    purpose -.-> start
+    start --> research
+    context_understood --> identify_actors
+    system_object -.-> object_note
+    as_is_understood --> actor
+    identify_actors -.-> actor_rule
+    actor_rule -.-> actor
+    actor_pov --> actors_analyzed
+    actors_analyzed --> compare
+    central_problem --> problem_gate
+    problem_criteria -.-> problem_gate
+    problem_gate -->|No| review_problem
+    review_problem -.-> problem_gate
+    problem_gate -->|Sí| problem_closed
+    problem_closed -.-> next_step
+
+    %% =====================================================
+    %% ESTILOS SEMÁNTICOS
+    %% =====================================================
+
+    classDef context_style fill:#dbeafe,color:#172554,stroke:#2563eb,stroke-width:2px;
+    classDef actor_style fill:#dcfce7,color:#14532d,stroke:#16a34a,stroke-width:2px;
+    classDef definition_style fill:#fef3c7,color:#78350f,stroke:#d97706,stroke-width:2px;
+    classDef gate_style fill:#fee2e2,color:#7f1d1d,stroke:#dc2626,stroke-width:3px;
+    classDef note_style fill:#e5e7eb,color:#111827,stroke:#6b7280,stroke-width:2px;
+    classDef done_style fill:#d1fae5,color:#064e3b,stroke:#059669,stroke-width:3px;
+
+    class start,research,system_object,context,context_understood context_style;
+    class identify_actors,as_is,as_is_understood,actor,actor_problem,actor_need,actor_motivation,actor_insight,actor_pov,actors_analyzed actor_style;
+    class compare,root_problem,synthesize definition_style;
+    class problem_gate,review_problem gate_style;
+    class purpose,object_note,actor_rule,problem_criteria,next_step,constraints note_style;
+    class central_problem,problem_closed done_style;
+
+    style research_context fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style current_state fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style actor_analysis fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style problem_synthesis fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;

@@ -1,0 +1,140 @@
+flowchart LR
+
+    %% =====================================================
+    %% PROPÓSITO
+    %% Convertir la solución conceptual seleccionada en un
+    %% sistema ideal coherente antes de definir el MVP.
+    %% ENTRADA
+    %% Solución conceptual seleccionada + problemática,
+    %% necesidades, actores y POV ya validados.
+    %% RESULTADO
+    %% Sistema ideal definido y aprobado por Solution Gate.
+    %% =====================================================
+
+    purpose["PROPÓSITO<br/>Convertir la solución conceptual en un sistema ideal<br/>coherente, delimitado y comprensible antes de recortarlo"]
+    selected_solution(["SOLUCIÓN CONCEPTUAL<br/>SELECCIONADA Y JUSTIFICADA"])
+    inherited_context["CONTEXTO HEREDADO<br/>Problemática central · necesidades · actores · POV<br/>propuesta seleccionada · justificación"]
+
+    %% =====================================================
+    %% DEFINICIÓN
+    %% =====================================================
+
+    subgraph definition["DEFINIR EL SISTEMA IDEAL"]
+        direction TB
+
+        general_objective["OBJETIVO GENERAL<br/>Para qué existe el sistema<br/>Derivado del problema, solución y necesidades"]
+        specific_objectives["OBJETIVOS ESPECÍFICOS<br/>Resultados concretos que contribuyen<br/>al objetivo general"]
+        ideal_limit["LÍMITE DEL SISTEMA IDEAL<br/>Dónde comienza y termina<br/>su responsabilidad"]
+        ideal_scope["ALCANCE DEL SISTEMA IDEAL<br/>Qué actividades y responsabilidades<br/>realiza dentro de la frontera"]
+        definition_ready["DEFINICIÓN FORMAL COMPLETA"]
+        definition_rule["OBJETIVO = para qué existe<br/>LÍMITE = dónde comienza y termina<br/>ALCANCE = qué hace dentro"]
+        ideal_rule["SISTEMA IDEAL ≠ MVP 24H<br/>Primero modelar la solución completa;<br/>el recorte ocurre después"]
+
+        general_objective --> specific_objectives --> ideal_limit --> ideal_scope --> definition_ready
+        definition_rule -.-> ideal_limit
+        ideal_rule -.-> definition_ready
+    end
+
+    %% =====================================================
+    %% ESTRUCTURA
+    %% =====================================================
+
+    subgraph structure["ESTRUCTURAR EL SISTEMA"]
+        direction TB
+
+        system_actors["ACTORES DEL SISTEMA<br/>Usuarios directos · aportantes de información<br/>destinatarios · afectados indirectos"]
+        modules["MÓDULOS CONCEPTUALES<br/>Responsabilidades necesarias derivadas de<br/>objetivos, alcance, actores y solución"]
+        capabilities["FUNCIONALIDADES CONCEPTUALES<br/>Capacidades ofrecidas por cada módulo<br/>sin detalle implementable exhaustivo"]
+        actor_module["RELACIÓN ACTOR ↔ MÓDULO<br/>Utiliza · aporta · recibe · se beneficia"]
+        module_relations["RELACIONES ENTRE MÓDULOS<br/>Flujos de información y responsabilidades<br/>que se complementan"]
+        structure_ready["ESTRUCTURA CONCEPTUAL DEFINIDA"]
+        traceability_note["TRAZABILIDAD CONSERVADA<br/>Problema → necesidad → solución → objetivo<br/>→ módulo → función → salida o beneficio"]
+
+        system_actors --> modules --> capabilities --> actor_module --> module_relations --> structure_ready
+        traceability_note -.-> capabilities
+    end
+
+    %% =====================================================
+    %% INFORMACIÓN
+    %% =====================================================
+
+    subgraph information_model["MODELAR INFORMACIÓN Y DATOS"]
+        direction TB
+
+        system_flow["FLUJO SISTÉMICO<br/>ENTRADAS → PROCESOS → SALIDAS"]
+        outputs_recipients["SALIDAS Y DESTINATARIOS<br/>Qué produce el sistema y quién recibe<br/>cada resultado, estado o información"]
+        output_reasoning["RAZONAR DESDE LAS SALIDAS<br/>Salida → destinatario → proceso<br/>→ información necesaria → datos"]
+        information_needed["INFORMACIÓN NECESARIA<br/>Datos procesados y utilizados<br/>con significado"]
+        conceptual_data["DATOS CONCEPTUALES<br/>Hechos que deben conservarse o consultarse<br/>sin diseñar almacenamiento físico"]
+        domain_relations["ENTIDADES Y RELACIONES CONCEPTUALES<br/>Solo las necesarias para comprender<br/>qué representa el sistema"]
+        information_ready["MODELO CONCEPTUAL DE INFORMACIÓN DEFINIDO"]
+
+        system_flow --> outputs_recipients --> output_reasoning --> information_needed --> conceptual_data --> domain_relations --> information_ready
+    end
+
+    %% =====================================================
+    %% FUNCIONAMIENTO Y EXPERIENCIA
+    %% =====================================================
+
+    subgraph operation["MODELAR FUNCIONAMIENTO Y EXPERIENCIA"]
+        direction TB
+
+        integrated_operation["FUNCIONAMIENTO INTEGRADO<br/>Actores · módulos · procesos · información<br/>relacionados como un todo"]
+        to_be["TO-BE CONCEPTUAL<br/>Actor → interacción → sistema → resultado<br/>Situación futura con el sistema incorporado"]
+        conceptual_experience["EXPERIENCIA CONCEPTUAL<br/>Puntos de interacción · navegación<br/>estructura · recorrido principal · maqueta temprana"]
+        conceptual_layers["RESPONSABILIDADES CONCEPTUALES<br/>INTERFAZ ↔ LÓGICA Y PROCESOS<br/>↔ INFORMACIÓN Y ALMACENAMIENTO"]
+        external_integrations["INTEGRACIONES EXTERNAS<br/>Identificarlas solo cuando sean necesarias<br/>sin elegir proveedores ni contratos técnicos"]
+        experience_ready["EXPERIENCIA CONCEPTUAL COMPRENDIDA"]
+
+        integrated_operation --> to_be --> conceptual_experience --> conceptual_layers --> external_integrations --> experience_ready
+    end
+
+    ideal_system_defined(["SISTEMA IDEAL DEFINIDO<br/>Objetivo · límite · alcance · estructura<br/>información · TO-BE · experiencia"])
+
+    %% =====================================================
+    %% SOLUTION GATE
+    %% =====================================================
+
+    solution_criteria["Necesidades · objetivo · límite · alcance<br/>actores · módulos · salidas · información · TO-BE · coherencia"]
+    solution_gate{"SOLUTION GATE<br/>¿El sistema ideal es coherente con la<br/>problemática y la solución conceptual?"}
+    review_system["REVISAR<br/>SISTEMA IDEAL"]
+    ideal_system_validated(["SISTEMA IDEAL VALIDADO"])
+    next_steps["Siguiente: 04 · Trazabilidad<br/>Después: 05 · MVP 24h"]
+
+    purpose -.-> selected_solution
+    selected_solution --> inherited_context --> general_objective
+    definition_ready --> system_actors
+    structure_ready --> system_flow
+    information_ready --> integrated_operation
+    experience_ready --> ideal_system_defined
+    ideal_system_defined --> solution_gate
+    solution_criteria -.-> solution_gate
+    solution_gate -->|No| review_system
+    review_system -.-> solution_gate
+    solution_gate -->|Sí| ideal_system_validated
+    ideal_system_validated -.-> next_steps
+
+    %% =====================================================
+    %% ESTILOS SEMÁNTICOS
+    %% =====================================================
+
+    classDef actor_style fill:#dcfce7,color:#14532d,stroke:#16a34a,stroke-width:2px;
+    classDef definition_style fill:#fef3c7,color:#78350f,stroke:#d97706,stroke-width:2px;
+    classDef ideation_style fill:#ede9fe,color:#4c1d95,stroke:#7c3aed,stroke-width:2px;
+    classDef system_style fill:#cffafe,color:#164e63,stroke:#0891b2,stroke-width:2px;
+    classDef gate_style fill:#fee2e2,color:#7f1d1d,stroke:#dc2626,stroke-width:3px;
+    classDef note_style fill:#e5e7eb,color:#111827,stroke:#6b7280,stroke-width:2px;
+    classDef done_style fill:#d1fae5,color:#064e3b,stroke:#059669,stroke-width:3px;
+
+    class inherited_context,system_actors actor_style;
+    class general_objective,specific_objectives,ideal_limit,ideal_scope,definition_ready definition_style;
+    class selected_solution ideation_style;
+    class modules,capabilities,actor_module,module_relations,structure_ready,system_flow,outputs_recipients,output_reasoning,information_needed,conceptual_data,domain_relations,information_ready,integrated_operation,to_be,conceptual_experience,conceptual_layers,external_integrations,experience_ready system_style;
+    class solution_gate,review_system gate_style;
+    class purpose,definition_rule,ideal_rule,traceability_note,solution_criteria,next_steps note_style;
+    class ideal_system_defined,ideal_system_validated done_style;
+
+    style definition fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style structure fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style information_model fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style operation fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;

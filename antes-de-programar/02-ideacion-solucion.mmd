@@ -1,0 +1,112 @@
+flowchart LR
+
+    %% =====================================================
+    %% PROPÓSITO
+    %% Transformar el espacio problema validado en una
+    %% solución conceptual seleccionada mediante divergencia,
+    %% convergencia y representación conceptual.
+    %% ENTRADA
+    %% Problemática central y POV por actor validados.
+    %% RESULTADO
+    %% Solución conceptual seleccionada y justificada.
+    %% =====================================================
+
+    purpose["PROPÓSITO<br/>Transformar POV validados en alternativas,<br/>divergir antes de evaluar y seleccionar una solución conceptual"]
+    problem_closed(["PROBLEM GATE APROBADO<br/>ESPACIO PROBLEMA CERRADO"])
+    validated_input["ENTRADA VALIDADA<br/>Problemática central · actores<br/>necesidades · insights · POV"]
+
+    %% =====================================================
+    %% PREGUNTAS DE ENFOQUE
+    %% =====================================================
+
+    subgraph focus_questions["PREGUNTAS DE ENFOQUE"]
+        direction TB
+
+        actor_pov["POV POR ACTOR CONTEMPLADO<br/>Actor + necesidad + insight"]
+        hmw["¿CÓMO PODRÍAMOS...?<br/>Derivar una o más preguntas<br/>a partir de cada POV"]
+        hmw_set["PREGUNTAS DE ENFOQUE DISPONIBLES"]
+        hmw_rule["REGLA<br/>Preguntas abiertas, concretas<br/>y sin una solución incorporada"]
+
+        actor_pov --> hmw --> hmw_set
+        hmw_rule -.-> hmw
+    end
+
+    %% =====================================================
+    %% DIVERGENCIA
+    %% =====================================================
+
+    subgraph divergence["DIVERGENCIA · PRODUCIR CANTIDAD Y VARIEDAD"]
+        direction TB
+
+        diverge["DIVERGIR<br/>Explorar enfoques diferentes<br/>antes de evaluar"]
+        generate["GENERAR IDEAS<br/>Alternativas para las distintas<br/>preguntas de enfoque"]
+        expand["EXPANDIR Y COMBINAR<br/>Transformar · complementar · unir<br/>piezas compatibles"]
+        idea_pool["CONJUNTO DE IDEAS"]
+        separation_rule["GENERAR ≠ EVALUAR<br/>Primero divergencia; después convergencia"]
+
+        diverge --> generate --> expand --> idea_pool
+        separation_rule -.-> diverge
+    end
+
+    %% =====================================================
+    %% CONVERGENCIA
+    %% =====================================================
+
+    subgraph convergence["CONVERGENCIA · REDUCIR ALTERNATIVAS"]
+        direction TB
+
+        group_ideas["AGRUPAR IDEAS<br/>Similitudes · familias · enfoques comunes<br/>alternativas complementarias"]
+        converge["CONVERGER<br/>Comparar · filtrar · priorizar<br/>reconocer tensiones y compatibilidades"]
+        evaluate["EVALUAR DESDE EL PROBLEMA<br/>Necesidades · POV · problemática central<br/>valor · claridad · coherencia conceptual"]
+        candidates["ALTERNATIVAS CANDIDATAS"]
+        conflict_note["CONFLICTOS ENTRE NECESIDADES<br/>Comparar, priorizar y justificar<br/>los compromisos conceptuales"]
+
+        group_ideas --> converge --> evaluate --> candidates
+        conflict_note -.-> converge
+    end
+
+    %% =====================================================
+    %% REPRESENTACIÓN Y SELECCIÓN
+    %% =====================================================
+
+    subgraph selection["REPRESENTACIÓN Y SELECCIÓN"]
+        direction TB
+
+        represent["REPRESENTAR CANDIDATAS<br/>Esquema · flujo · boceto · storyboard<br/>o representación conceptual temprana"]
+        represented["ALTERNATIVAS REPRESENTADAS"]
+        validate["VALIDAR CONCEPTUALMENTE<br/>Respuesta al problema · necesidades · actores<br/>insights · claridad · complejidad justificada"]
+        compare_candidates["COMPARAR CANDIDATAS"]
+        document_decision["SELECCIONAR Y JUSTIFICAR<br/>Qué aborda · actores · necesidades<br/>propuesta general · motivo de elección"]
+        selected_solution(["SOLUCIÓN CONCEPTUAL SELECCIONADA"])
+        traceability["TRAZABILIDAD INTERNA<br/>POV → HMW → ideas → alternativa<br/>→ solución seleccionada"]
+
+        represent --> represented --> validate --> compare_candidates --> document_decision --> selected_solution
+        traceability -.-> document_decision
+    end
+
+    purpose -.-> problem_closed
+    problem_closed --> validated_input --> actor_pov
+    hmw_set --> diverge
+    idea_pool --> group_ideas
+    candidates --> represent
+
+    %% =====================================================
+    %% ESTILOS SEMÁNTICOS
+    %% =====================================================
+
+    classDef actor_style fill:#dcfce7,color:#14532d,stroke:#16a34a,stroke-width:2px;
+    classDef ideation_style fill:#ede9fe,color:#4c1d95,stroke:#7c3aed,stroke-width:2px;
+    classDef definition_style fill:#fef3c7,color:#78350f,stroke:#d97706,stroke-width:2px;
+    classDef note_style fill:#e5e7eb,color:#111827,stroke:#6b7280,stroke-width:2px;
+    classDef done_style fill:#d1fae5,color:#064e3b,stroke:#059669,stroke-width:3px;
+
+    class validated_input,actor_pov actor_style;
+    class hmw,hmw_set,diverge,generate,expand,idea_pool,group_ideas,converge,candidates,represent,represented ideation_style;
+    class evaluate,validate,compare_candidates,document_decision definition_style;
+    class purpose,hmw_rule,separation_rule,conflict_note,traceability note_style;
+    class problem_closed,selected_solution done_style;
+
+    style focus_questions fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style divergence fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style convergence fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
+    style selection fill:#f9fafb,stroke:#9ca3af,stroke-width:1px;
