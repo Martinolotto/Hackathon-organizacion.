@@ -189,12 +189,12 @@ Dentro del Paso 0, **capacidad conceptual** describe aquello que un módulo debe
 
 ## Diagramas actuales
 
-- [[00-flujo-maestro]]: mapa general del Paso 0.
-- [[01-entender-problematica]]: investiga el contexto, comprende actores y AS-IS, formula problema, necesidad, motivaciones, insight y POV, y cierra el espacio problema mediante Problem Gate.
-- [[02-ideacion-solucion]]: transforma POV en HMW, diverge, converge y selecciona una solución conceptual.
-- [[03-sistema-ideal]]: transforma la solución conceptual en un sistema ideal con objetivo, límite, alcance, módulos, capacidades conceptuales, información, TO-BE, experiencia y Solution Gate.
-- [[04-trazabilidad]]: audita la trazabilidad entre problema, solución, sistema y valor.
-- [[05-mvp-24h]]: recorta el sistema ideal a un MVP 24h que preserve el valor esencial.
+- [[diagrams/mermaid/00-flujo-maestro|00 · Flujo maestro]]: mapa general del Paso 0.
+- [[diagrams/mermaid/01-entender-problematica|01 · Entender problemática]]: investiga el contexto, comprende actores y AS-IS, formula problema, necesidad, motivaciones, insight y POV, y cierra el espacio problema mediante Problem Gate.
+- [[diagrams/mermaid/02-ideacion-solucion|02 · Ideación y solución]]: transforma POV en HMW, diverge, converge y selecciona una solución conceptual.
+- [[diagrams/mermaid/03-sistema-ideal|03 · Sistema ideal]]: transforma la solución conceptual en un sistema ideal con objetivo, límite, alcance, módulos, capacidades conceptuales, información, TO-BE, experiencia y Solution Gate.
+- [[diagrams/mermaid/04-trazabilidad|04 · Trazabilidad]]: audita la trazabilidad entre problema, solución, sistema y valor.
+- [[diagrams/mermaid/05-mvp-24h|05 · MVP 24h]]: recorta el sistema ideal a un MVP 24h que preserve el valor esencial.
 
 La trazabilidad es una auditoría transversal requerida antes del recorte del MVP, no un tercer gate metodológico. El Solution Gate valida el sistema ideal; `04` comprueba que sus elementos puedan justificarse, y `05` utiliza esa trazabilidad para realizar un recorte coherente.
 
@@ -216,5 +216,5 @@ Los prefijos numéricos indican únicamente el orden conceptual recomendado de l
 
 ## Navegación documental
 
-- [[documentacion/convenciones-mermaid]]: establece el lenguaje visual común para los diagramas Mermaid posteriores.
-- [[documentacion/guia-documentacion-tecnica]]: define cómo documentar el proceso con claridad, trazabilidad y sin burocracia innecesaria.
+- [[docs/tecnica/convenciones-mermaid|Convenciones Mermaid]]: establece el lenguaje visual común para los diagramas Mermaid posteriores.
+- [[docs/tecnica/guia-documentacion-tecnica|Guía de documentación técnica]]: define cómo documentar el proceso con claridad, trazabilidad y sin burocracia innecesaria.
