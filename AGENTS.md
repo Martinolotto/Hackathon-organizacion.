@@ -16,6 +16,16 @@ Paso 0 termina antes de la implementación del producto de la hackathon.
 El desarrollo de Paso 0 se realizará mediante **Spec-Driven Development (SDD)**
 con GitHub Spec Kit.
 
+### Idioma de trabajo
+
+El idioma de trabajo y de la documentación del proyecto es español. Todos los
+artefactos propios del flujo SDD deben redactarse en español, incluida la
+Constitución, la especificación, las aclaraciones persistentes, el plan, las
+listas de verificación, las tareas y los informes persistentes. Pueden
+permanecer en inglés el código, los comandos, los paths, los identificadores,
+los nombres oficiales de tecnologías y skills, y el texto cuyo formato literal
+exija una herramienta externa.
+
 ---
 
 ## 2. Autoridad humana

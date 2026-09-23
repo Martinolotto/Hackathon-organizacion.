@@ -1,30 +1,32 @@
-# Paso 0 Constitution
+# Constitución de Paso 0
 
-## Core Principles
+## Principios fundamentales
 
-### I. Human Authority and Determined Autonomy
+### I. Autoridad humana y autonomía determinada
 
-Martino MUST direct the project. Martino and Gastón MUST retain final authority
-over product, methodology, scope, architecture, important changes, Problem Gate,
-and Solution Gate. AI agents MUST NOT invent material product, scope,
-methodological, or architectural decisions. When a material ambiguity could
-change an outcome, the agent MUST identify it, explain its impact, and request a
-human decision before proceeding. An agent MAY resolve minor, local, reversible
-details when the approved context determines them sufficiently.
+Martino DEBE dirigir el proyecto. Martino y Gastón DEBEN conservar la autoridad
+final sobre producto, metodología, alcance, arquitectura, cambios importantes,
+Problem Gate y Solution Gate. Los agentes de IA NO DEBEN inventar decisiones
+materiales de producto, alcance, metodología o arquitectura. Cuando una
+ambigüedad material pueda cambiar un resultado, el agente DEBE identificarla,
+explicar su impacto y solicitar una decisión humana antes de continuar. Un agente
+PUEDE resolver detalles menores, locales y reversibles cuando el contexto
+aprobado los determine suficientemente.
 
-### II. Versioned Documentation Is the Persistent Source of Truth
+### II. La documentación versionada es la fuente persistente de verdad
 
-Persistent decisions, approved context, and project artifacts MUST live in
-versioned Markdown or other explicitly approved versioned artifacts.
-Conversations, agent memory, generated summaries, Obsidian state, and derived
-indexes MUST NOT become independent sources of truth. Current claims MUST be
-verified against the repository, and historical material MUST NOT override
-current normative or contextual sources. Material conflicts between normative
-sources MUST be reported rather than silently resolved.
+Las decisiones persistentes, el contexto aprobado y los artefactos del proyecto
+DEBEN vivir en Markdown versionado o en otros artefactos versionados aprobados
+explícitamente. Las conversaciones, la memoria del agente, los resúmenes
+generados, el estado de Obsidian y los índices derivados NO DEBEN convertirse en
+fuentes de verdad independientes. Las afirmaciones sobre el estado actual DEBEN
+verificarse contra el repositorio, y el material histórico NO DEBE prevalecer
+sobre las fuentes normativas o contextuales vigentes. Los conflictos materiales
+entre fuentes normativas DEBEN reportarse en lugar de resolverse silenciosamente.
 
-### III. Spec-Driven Development Governs Active Development
+### III. Spec-Driven Development gobierna el desarrollo activo
 
-Development of Paso 0 MUST follow the active Spec Kit flow:
+El desarrollo de Paso 0 DEBE seguir el flujo activo de Spec Kit:
 
 ```text
 constitution
@@ -38,60 +40,67 @@ constitution
 → converge
 ```
 
-Work MUST NOT deliberately jump from an idea to implementation. Each artifact
-MUST govern the concerns assigned to it, and implementation MUST derive from
-approved upstream artifacts. When implementation reveals an inconsistency, the
-responsible upstream artifact MUST be corrected and revalidated before work
-continues. This flow governs development of Paso 0 itself; it is distinct from
-the later SDD flow used to build a hackathon product after Paso 0 finishes.
+El trabajo NO DEBE saltar deliberadamente de una idea a la implementación. Cada
+artefacto DEBE gobernar los asuntos que tiene asignados y la implementación DEBE
+derivarse de artefactos anteriores aprobados. Cuando la implementación revele
+una inconsistencia, el artefacto anterior responsable DEBE corregirse y volver a
+validarse antes de continuar. Este flujo gobierna el desarrollo del propio Paso
+0; es distinto del flujo SDD posterior utilizado para construir un producto de
+hackathon después de finalizar Paso 0.
 
-### IV. Methodological Fidelity of Paso 0
+### IV. Fidelidad metodológica de Paso 0
 
-Paso 0 MUST preserve the approved `00–05` methodology. `00` MUST remain the map
-of the process; the operational sequence MUST keep Problem Space before Solution
-Space, Problem Gate before ideation, the ideal system before the MVP, Solution
-Gate after the ideal system, traceability before the MVP, and the MVP as an
-explicitly justified subset of the ideal system. Traceability MUST remain a
-transversal audit, not a third gate. The Markdown process document and its
-corresponding Mermaid MUST jointly govern each phase; a material conflict
-between them MUST stop affected work for review.
+Paso 0 DEBE preservar la metodología `00–05` aprobada. `00` DEBE seguir siendo
+el mapa del proceso; la secuencia operativa DEBE mantener el espacio problema
+antes del espacio solución, Problem Gate antes de la ideación, el sistema ideal
+antes del MVP, Solution Gate después del sistema ideal, la trazabilidad antes
+del MVP y el MVP como un subconjunto explícitamente justificado del sistema
+ideal. La trazabilidad DEBE seguir siendo una auditoría transversal, no un
+tercer gate. El documento Markdown de proceso y su Mermaid correspondiente DEBEN
+gobernar conjuntamente cada fase; un conflicto material entre ambos DEBE detener
+el trabajo afectado para su revisión.
 
-### V. One Persistent Operational Artifact per Phase
+### V. Un artefacto operativo persistente por fase
 
-Every execution of Paso 0 MUST preserve the original hackathon prompt literally
-and immutably in its own input artifact. Each operational phase `01–05` MUST
-produce one corresponding persistent Markdown artifact that applies all
-required content from its normative process Markdown and Mermaid. The existence
-of an artifact MUST NOT imply that its phase is closed. Final paths and naming
-MAY be formalized by the active specification and plan, but the one-phase,
-one-artifact responsibility MUST be preserved.
+Cada ejecución de Paso 0 DEBE preservar la consigna original de la hackathon de
+forma literal e inmutable en su propio artefacto de entrada. Cada fase operativa
+`01–05` DEBE producir un artefacto Markdown persistente correspondiente que
+aplique todo el contenido exigido por su Markdown normativo de proceso y su
+Mermaid. La existencia de un artefacto NO DEBE implicar que su fase esté
+cerrada. Las rutas y los nombres definitivos PUEDEN formalizarse mediante la
+especificación y el plan activos, pero DEBE preservarse la responsabilidad de una
+fase y un artefacto.
 
-### VI. Explicit Scope and Separation from Product Implementation
+### VI. Alcance explícito y separación de la implementación del producto
 
-Paso 0 MUST define what product to build: the understood problem, selected
-solution, ideal system, traceability, and MVP boundary. It MUST end before the
-technical implementation of the hackathon product. Paso 0 artifacts MUST NOT
-prematurely prescribe endpoints, database schemas, React component structures,
-detailed Express architecture, implementation tasks, or equivalent downstream
-technical decisions. Conceptual capabilities, information, flows, dependencies,
-and constraints MAY be defined when required by the approved methodology.
+Paso 0 DEBE definir qué producto construir: el problema comprendido, la solución
+seleccionada, el sistema ideal, la trazabilidad y el límite del MVP. DEBE
+terminar antes de la implementación técnica del producto de la hackathon. Los
+artefactos de Paso 0 NO DEBEN prescribir prematuramente endpoints, esquemas de
+base de datos, estructuras de componentes React, arquitectura detallada de
+Express, tareas de implementación ni decisiones técnicas posteriores
+equivalentes. Las capacidades conceptuales, la información, los flujos, las
+dependencias y las restricciones PUEDEN definirse cuando la metodología aprobada
+lo exija.
 
-### VII. Hackathon Usability over Unnecessary Bureaucracy
+### VII. Usabilidad en hackathon por encima de burocracia innecesaria
 
-Paso 0 MUST be usable during approximately the first 2.5–3 hours of a 24-hour
-hackathon. Every required interaction or artifact MUST increase understanding,
-decision quality, scope clarity, or traceability. Process overhead that does not
-support one of those outcomes MUST NOT be introduced. Simplification MUST occur
-through focused interaction, grouped questions, and progressive context loading,
-not by omitting required methodological content.
+Paso 0 DEBE poder utilizarse aproximadamente durante las primeras 2,5–3 horas de
+una hackathon de 24 horas. Cada interacción o artefacto exigido DEBE aumentar la
+comprensión, la calidad de las decisiones, la claridad del alcance o la
+trazabilidad. NO DEBE introducirse carga de proceso que no contribuya a alguno
+de esos resultados. La simplificación DEBE lograrse mediante interacción
+enfocada, preguntas agrupadas y carga progresiva de contexto, no omitiendo
+contenido metodológico obligatorio.
 
-### VIII. Human Review, Gates, and Reconstructable Traceability
+### VIII. Revisión humana, gates y trazabilidad reconstruible
 
-`LISTO PARA REVISIÓN` MUST mean only that an artifact is ready for human review;
-it MUST NOT mean `CERRADA`. A phase or gate MUST close only through the human
-approval required for that decision. Automated checks, commits, or agent
-assessments MUST NOT substitute for approval. Important decisions MUST be
-reconstructable through the applicable chain:
+`LISTO PARA REVISIÓN` DEBE significar únicamente que un artefacto está preparado
+para revisión humana; NO DEBE significar `CERRADA`. Una fase o un gate DEBE
+cerrarse únicamente mediante la aprobación humana exigida para esa decisión. Las
+comprobaciones automáticas, los commits o las evaluaciones de agentes NO DEBEN
+sustituir esa aprobación. Las decisiones importantes DEBEN poder reconstruirse
+mediante la cadena aplicable:
 
 ```text
 contexto o problema/necesidad
@@ -103,66 +112,72 @@ contexto o problema/necesidad
 → implementation
 ```
 
-Traceability MUST be maintained in both directions wherever the methodology or
-the active SDD artifact requires it.
+La trazabilidad DEBE mantenerse en ambas direcciones cuando la metodología o el
+artefacto SDD activo lo exijan.
 
-## Operational Boundaries
+## Límites operativos
 
-- The original problem statement and optional challenge MUST be distinguished
-  from later analysis and interpretation.
-- The challenge, when present, MUST remain a constraint or compliance criterion;
-  it MUST NOT replace analysis of the problem statement.
-- Paso 0 phases use `PENDIENTE`, `EN CURSO`, `EN REVISIÓN`, and `CERRADA` as
-  their operational states.
-- A blocking ambiguity MUST be resolved before a gate or dependent SDD stage can
-  close. Agents MUST group related questions and avoid repeated low-value
-  interruptions.
-- Research MAY be assisted by agents, but material findings, sources, and
-  conclusions MUST remain understandable and reviewable by Martino and Gastón.
-- Obsidian and Graphify MAY provide derived navigation or context; neither MAY
-  replace versioned Markdown or become a prerequisite for executing Paso 0.
-- Variable hackathon technology choices and reusable capabilities belong to
-  context, specifications, or plans as appropriate; they MUST NOT be treated as
-  permanent constitutional rules.
+- La problemática original y el desafío opcional DEBEN distinguirse del
+  análisis y la interpretación posteriores.
+- El desafío, cuando exista, DEBE seguir siendo una restricción o un criterio de
+  cumplimiento; NO DEBE reemplazar el análisis de la problemática.
+- Las fases de Paso 0 utilizan `PENDIENTE`, `EN CURSO`, `EN REVISIÓN` y
+  `CERRADA` como estados operativos.
+- Una ambigüedad bloqueante DEBE resolverse antes de cerrar un gate o una etapa
+  SDD dependiente. Los agentes DEBEN agrupar las preguntas relacionadas y evitar
+  interrupciones repetidas de poco valor.
+- La investigación PUEDE recibir asistencia de agentes, pero los hallazgos, las
+  fuentes y las conclusiones materiales DEBEN ser comprensibles y revisables por
+  Martino y Gastón.
+- Obsidian y Graphify PUEDEN proporcionar navegación o contexto derivados;
+  ninguno PUEDE reemplazar el Markdown versionado ni convertirse en requisito
+  para ejecutar Paso 0.
+- Las elecciones tecnológicas variables de la hackathon y las capacidades
+  reutilizables pertenecen al contexto, las especificaciones o los planes según
+  corresponda; NO DEBEN tratarse como reglas constitucionales permanentes.
 
-## Development Workflow and Review
+## Flujo de desarrollo y revisión
 
-1. Before changing the repository, the agent MUST verify the current branch,
-   working tree, authorized scope, and relevant sources.
-2. The active specification MUST define what is needed and why; the plan MUST
-   define how; tasks MUST decompose the approved plan; implementation MUST follow
-   those artifacts.
-3. Clarification MUST resolve material ambiguity before planning. Checklist and
-   analyze stages MUST test requirement quality and cross-artifact consistency
-   before implementation. Converge MUST identify remaining gaps after
-   implementation until the approved scope is satisfied.
-4. Reviews MUST check constitutional compliance, methodological fidelity,
-   explicit scope, unresolved ambiguity, and human approvals applicable to the
-   change.
-5. If later evidence invalidates an earlier decision, work MUST return to the
-   responsible phase or SDD artifact, correct it, and revalidate affected
-   downstream artifacts. Gates indicate sufficient information to advance; they
-   do not make prior reasoning immutable.
+1. Antes de cambiar el repositorio, el agente DEBE verificar la rama actual, el
+   árbol de trabajo, el alcance autorizado y las fuentes pertinentes.
+2. La especificación activa DEBE definir qué se necesita y por qué; el plan DEBE
+   definir cómo; las tareas DEBEN descomponer el plan aprobado; la implementación
+   DEBE seguir esos artefactos.
+3. `$speckit-clarify` DEBE resolver las ambigüedades materiales antes de
+   planificar. `$speckit-checklist` y `$speckit-analyze` DEBEN evaluar la calidad
+   de los requisitos y la consistencia entre artefactos antes de implementar.
+   `$speckit-converge` DEBE identificar las brechas restantes después de la
+   implementación hasta satisfacer el alcance aprobado.
+4. Las revisiones DEBEN comprobar el cumplimiento constitucional, la fidelidad
+   metodológica, el alcance explícito, las ambigüedades sin resolver y las
+   aprobaciones humanas aplicables al cambio.
+5. Si evidencia posterior invalida una decisión anterior, el trabajo DEBE volver
+   a la fase o al artefacto SDD responsable, corregirlo y revalidar los artefactos
+   posteriores afectados. Los gates indican que existe información suficiente
+   para avanzar; no vuelven inmutable el razonamiento previo.
 
-## Governance
+## Gobierno
 
-This Constitution governs permanent development principles for Paso 0. It does
-not replace `AGENTS.md`, project context, normative `00–05` methodology, or
-feature-specific SDD artifacts; each retains its documented responsibility.
-Where a lower-authority artifact conflicts with this Constitution, the lower
-artifact MUST be corrected. A suspected conflict with an explicit current human
-instruction MUST be reported for human resolution.
+Esta Constitución gobierna los principios permanentes de desarrollo de Paso 0.
+No reemplaza `AGENTS.md`, el contexto del proyecto, la metodología normativa
+`00–05` ni los artefactos SDD específicos de una funcionalidad; cada uno
+conserva su responsabilidad documentada. Cuando un artefacto de menor autoridad
+contradiga esta Constitución, el artefacto inferior DEBE corregirse. Un posible
+conflicto con una instrucción humana actual y explícita DEBE reportarse para
+resolución humana.
 
-Amendments MUST be explicit, versioned, justified, and reviewed by Martino. An
-amendment that changes product or methodology decisions, gate authority, or
-other shared responsibilities MUST also be reviewed with Gastón when applicable.
-Semantic versioning applies: MAJOR for incompatible governance changes, MINOR
-for new or materially expanded principles, and PATCH for non-semantic
-clarifications. Each amendment MUST record its date and assess impacts on active
-specifications, plans, tasks, templates, and implementation.
+Las enmiendas DEBEN ser explícitas, versionadas, justificadas y revisadas por
+Martino. Una enmienda que cambie decisiones de producto o metodología, la
+autoridad de los gates u otras responsabilidades compartidas DEBE revisarse
+también con Gastón cuando corresponda. Se aplica versionado semántico: MAJOR
+para cambios de gobierno incompatibles, MINOR para principios nuevos o ampliados
+materialmente y PATCH para aclaraciones no semánticas. Cada enmienda DEBE
+registrar su fecha y evaluar impactos sobre especificaciones, planes, tareas,
+plantillas e implementación activos.
 
-Every specification, plan, task set, implementation review, and convergence
-review MUST verify compliance with the Constitution. Compliance does not by
-itself constitute human acceptance of a phase, gate, or deliverable.
+Cada especificación, plan, conjunto de tareas, revisión de implementación y
+revisión de convergencia DEBE verificar el cumplimiento de la Constitución. El
+cumplimiento por sí solo no constituye aceptación humana de una fase, gate o
+entregable.
 
-**Version**: 1.0.0 | **Ratified**: 2026-09-23 | **Last Amended**: 2026-09-23
+**Versión**: 1.0.0 | **Ratificada**: 2026-09-23 | **Última modificación**: 2026-09-23
