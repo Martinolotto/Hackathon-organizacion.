@@ -302,7 +302,8 @@ completar el MVP definido.
 
 La guía explica el conjunto y el glosario concentra los términos. Los diagramas
 permiten consultar la estructura visual y profundizar en cada proceso.
-La documentación individual de procesos todavía está pendiente.
+La documentación individual de los procesos se encuentra en
+[`docs/procesos/`](procesos/).
 
 Al aplicar el método, distinguir lo conocido, las conclusiones y los supuestos
 cuando

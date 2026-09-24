@@ -7,13 +7,13 @@
 - **Entrada:** Problemática central y POV por actor validados.
 - **Resultado:** Solución conceptual seleccionada y justificada.
 - **Validación:** Respuesta conceptual al problema y comparación de candidatas.
-- **Siguiente:** Definición del sistema ideal; documentación en el Bloque O.
+- **Siguiente:** 03 · Sistema ideal.
 
 ## Navegación
 
 - ← [[docs/procesos/01-entender-problematica|01 · Entender problemática]].
 - ↑ [[diagrams/mermaid/02-ideacion-solucion.mmd|Mermaid visual · 02]].
-- → Definición del sistema ideal; su documentación se incorpora en el Bloque O.
+- → [[docs/procesos/03-sistema-ideal|03 · Sistema ideal]].
 
 ## Qué representa
 
@@ -187,8 +187,7 @@ central, actores, necesidades, insights y POV validados.
 
 ### Entrega a
 
-La definición del sistema ideal recibe la solución conceptual seleccionada y
-justificada. Su documentación se incorpora en el Bloque O.
+03 · Sistema ideal recibe la solución conceptual seleccionada y justificada.
 
 ### Otras relaciones / auditorías / usado por
 
@@ -200,4 +199,4 @@ es un tercer gate y precede al recorte del MVP.
 ## Continuar
 
 - ← [[docs/procesos/01-entender-problematica|01 · Entender problemática]].
-- → Definición del sistema ideal; su documentación se incorpora en el Bloque O.
+- → [[docs/procesos/03-sistema-ideal|03 · Sistema ideal]].

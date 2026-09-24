@@ -125,6 +125,18 @@ metodológica de la fase.
 
 Si se contradicen, detenerse y reportarlo.
 
+### Para iniciar, ejecutar o reanudar Paso 0
+
+Leer, además de las fuentes normativas de la fase:
+
+- `paso-0/README.md`
+- `paso-0/INSTRUCCIONES-CODEX.md`
+- el `README.md` de la ejecución activa;
+- `00-consigna-original.md` y los artefactos cerrados o activos necesarios.
+
+Las instancias viven en `paso-0/ejecuciones/`. Su README es el mapa operativo;
+los documentos de `antes-de-programar/` siguen siendo la metodología normativa.
+
 ### Para cierre o auditoría documental
 
 Leer:
