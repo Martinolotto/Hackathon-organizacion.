@@ -11,13 +11,13 @@ sin `[P]` respetan el orden de su fase.
 **Propósito**: crear la estructura mínima del runtime sin modificar la
 metodología normativa.
 
-- [ ] T001 Crear la estructura `paso-0/{plantillas,scripts,ejecuciones}` y la
+- [X] T001 Crear la estructura `paso-0/{plantillas,scripts,ejecuciones}` y la
   entrada inicial `paso-0/README.md` según `plan.md`.
-- [ ] T002 [P] Añadir el router de ejecución de Paso 0 en `AGENTS.md` sin
+- [X] T002 [P] Añadir el router de ejecución de Paso 0 en `AGENTS.md` sin
   duplicar la metodología.
-- [ ] T003 [P] Actualizar el mapa y el inicio operativo en `README.md` para
+- [X] T003 [P] Actualizar el mapa y el inicio operativo en `README.md` para
   distinguir `antes-de-programar/` de `paso-0/`.
-- [ ] T004 [P] Corregir solo las referencias históricas objetivamente obsoletas
+- [X] T004 [P] Corregir solo las referencias históricas objetivamente obsoletas
   sobre procesos inexistentes o Bloque O futuro en
   `antes-de-programar/README.md`,
   `antes-de-programar/docs/guia-paso-0.md` y
@@ -36,16 +36,16 @@ estado inicial.
 **Prueba independiente**: inicializar un slug temporal, comprobar los siete
 archivos y verificar que problemática/desafío permanecen separados de análisis.
 
-- [ ] T005 [US1] Crear el mapa de instancia en
+- [X] T005 [US1] Crear el mapa de instancia en
   `paso-0/plantillas/README.md` y la plantilla literal
   `paso-0/plantillas/00-consigna-original.md`.
-- [ ] T006 [P] [US1] Crear las estructuras iniciales de artefactos
+- [X] T006 [P] [US1] Crear las estructuras iniciales de artefactos
   `paso-0/plantillas/01-entender-problematica.md` a
   `paso-0/plantillas/05-mvp-24h.md` con estado `PENDIENTE` y referencias
   normativas.
-- [ ] T007 [US1] Implementar creación segura, validación de slug y rollback de
+- [X] T007 [US1] Implementar creación segura, validación de slug y rollback de
   creación parcial en `paso-0/scripts/nueva-ejecucion.sh`.
-- [ ] T008 [US1] Documentar la convención de instancias en
+- [X] T008 [US1] Documentar la convención de instancias en
   `paso-0/ejecuciones/README.md` y validar el recorrido de inicio con archivos
   sintéticos.
 
@@ -62,10 +62,10 @@ Gastón.
 **Prueba independiente**: revisar la plantilla 01 contra proceso y Mermaid;
 comprobar que cubre cada actor y no habilita 02 sin dos aprobaciones.
 
-- [ ] T009 [US2] Completar `paso-0/plantillas/01-entender-problematica.md` con
+- [X] T009 [US2] Completar `paso-0/plantillas/01-entender-problematica.md` con
   investigación, sistema objeto, AS-IS, cadena por actor, síntesis, validación y
   registro humano de Problem Gate.
-- [ ] T010 [US2] Especificar en `paso-0/INSTRUCCIONES-CODEX.md` el protocolo
+- [X] T010 [US2] Especificar en `paso-0/INSTRUCCIONES-CODEX.md` el protocolo
   común por fase, las preguntas agrupadas, la investigación compartida y el
   bloqueo de ideación antes del Problem Gate.
 
@@ -82,13 +82,13 @@ ideal anterior al MVP.
 **Prueba independiente**: cotejar ambas plantillas con sus pares normativos y
 comprobar que 03 termina en un Solution Gate humano.
 
-- [ ] T011 [P] [US3] Completar
+- [X] T011 [P] [US3] Completar
   `paso-0/plantillas/02-ideacion-solucion.md` con HMW, divergencia,
   convergencia, candidatas, representación y selección trazable.
-- [ ] T012 [P] [US3] Completar `paso-0/plantillas/03-sistema-ideal.md` con
+- [X] T012 [P] [US3] Completar `paso-0/plantillas/03-sistema-ideal.md` con
   definición, estructura, información, TO-BE, experiencia y registro humano de
   Solution Gate, sin decisiones técnicas.
-- [ ] T013 [US3] Añadir en `paso-0/INSTRUCCIONES-CODEX.md` las precondiciones,
+- [X] T013 [US3] Añadir en `paso-0/INSTRUCCIONES-CODEX.md` las precondiciones,
   fuentes, validaciones y retornos de 02 y 03.
 
 **Checkpoint**: existe una solución seleccionada y una plantilla de sistema
@@ -105,13 +105,13 @@ entrada suficiente al SDD posterior.
 capacidad incluida y otra excluida; verificar el handoff y la ausencia de
 arquitectura técnica.
 
-- [ ] T014 [P] [US4] Completar `paso-0/plantillas/04-trazabilidad.md` con zonas
+- [X] T014 [P] [US4] Completar `paso-0/plantillas/04-trazabilidad.md` con zonas
   A–D, lectura bidireccional, hallazgos y retorno al artefacto de origen sin
   tercer gate.
-- [ ] T015 [P] [US4] Completar `paso-0/plantillas/05-mvp-24h.md` con valor,
+- [X] T015 [P] [US4] Completar `paso-0/plantillas/05-mvp-24h.md` con valor,
   recorte, decisión por capacidad, flujo mínimo, información, riesgos y handoff
   al SDD posterior.
-- [ ] T016 [US4] Añadir en `paso-0/INSTRUCCIONES-CODEX.md` las precondiciones,
+- [X] T016 [US4] Añadir en `paso-0/INSTRUCCIONES-CODEX.md` las precondiciones,
   validaciones, reaperturas y cierre humano de 04 y 05.
 
 **Checkpoint**: Paso 0 puede terminar en un MVP conceptual trazable y listo para
@@ -128,12 +128,12 @@ errores mecánicos sin estado paralelo.
 memoria, identificar fase y siguiente acción, y ejecutar el validador sin
 Obsidian ni Graphify.
 
-- [ ] T017 [US5] Completar `paso-0/README.md` con inicio, orden de lectura,
+- [X] T017 [US5] Completar `paso-0/README.md` con inicio, orden de lectura,
   timebox orientativo, estados, gates, reapertura, validación y handoff.
-- [ ] T018 [US5] Implementar comprobaciones de archivos, estados, gates,
+- [X] T018 [US5] Implementar comprobaciones de archivos, estados, gates,
   trazabilidad, ideal → MVP, handoff y modo `--final` en
   `paso-0/scripts/validar-estructura.sh` sin modificar la instancia.
-- [ ] T019 [US5] Completar en `paso-0/INSTRUCCIONES-CODEX.md` el protocolo de
+- [X] T019 [US5] Completar en `paso-0/INSTRUCCIONES-CODEX.md` el protocolo de
   reanudación y reconstrucción de contexto desde una ejecución parcial.
 
 **Checkpoint**: una sesión nueva puede continuar y una validación local puede
@@ -145,13 +145,13 @@ detectar fallos estructurales sin aprobar contenido.
 
 **Propósito**: comprobar el mecanismo completo sin usar la problemática real.
 
-- [ ] T020 Ejecutar `bash -n` sobre ambos scripts y corregir errores de sintaxis.
-- [ ] T021 Ejecutar un dry run en un directorio temporal: crear una instancia,
+- [X] T020 Ejecutar `bash -n` sobre ambos scripts y corregir errores de sintaxis.
+- [X] T021 Ejecutar un dry run en un directorio temporal: crear una instancia,
   comprobar rechazo de slug inválido y sobrescritura, validar estructura
   parcial y eliminar únicamente el temporal creado.
-- [ ] T022 Revisar enlaces internos, placeholders bloqueantes, español de la
+- [X] T022 Revisar enlaces internos, placeholders bloqueantes, español de la
   documentación y `git diff --check` en todos los archivos de la feature.
-- [ ] T023 Contrastar implementación con RF-001–RF-033, CE-001–CE-012, el
+- [X] T023 Contrastar implementación con RF-001–RF-033, CE-001–CE-012, el
   contrato operativo y los 15 puntos de validación final del pedido; registrar
   cualquier limitación real antes de converger.
 
